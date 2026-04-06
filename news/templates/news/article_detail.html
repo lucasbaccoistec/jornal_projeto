@@ -1,0 +1,9 @@
+<a href="{% url 'article_list' %}">⬅ Voltar à página inicial</a>
+<hr>
+<h1>{{ article.title }}</h1>
+<p>{{ article.body }}</p>
+
+<br>
+<form action="{% url 'article_comments' article.id %}">
+    <button type="submit">Ver Comentários deste Artigo</button>
+</form>

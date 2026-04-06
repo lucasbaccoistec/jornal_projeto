@@ -1,0 +1,11 @@
+<h1>O Meu Jornal</h1>
+<hr>
+<ul>
+    {% for article in articles %}
+        <li>
+            <a href="{% url 'article_detail' article.id %}">{{ article.title }}</a>
+        </li>
+    {% empty %}
+        <p>Ainda não existem artigos publicados.</p>
+    {% endfor %}
+</ul>

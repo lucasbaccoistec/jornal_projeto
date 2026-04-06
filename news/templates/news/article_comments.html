@@ -1,0 +1,19 @@
+<a href="{% url 'article_detail' article.id %}">⬅ Voltar ao artigo</a>
+<hr>
+<h2>Comentários de: {{ article.title }}</h2>
+
+<ul>
+    {% for comment in comments %}
+        <li>{{ comment.text }}</li>
+    {% empty %}
+        <p>Sem comentários ainda. Sê o primeiro!</p>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>Publicar um novo comentário</h3>
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submeter Comentário</button>
+</form>
